@@ -1,0 +1,379 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+
+
+    --foreground: 222.2 47.4% 11.2%; /* Dark text */
+
+    --primary: var(--watney);
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.6% 91.4%;
+    --input: 214.3 31.6% 91.4%;
+    --ring: var(--watney-blue-primary);
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+    --watney:214.59 63.91% 26.08%;
+  }
+
+  .dark {
+    --background: 222.2 47.4% 11.2%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --watney:214.59 63.91% 26.08%;
+    /* Watney College Custom Blues for Dark Mode (adjust as needed) */
+    --watney-blue-primary: 210 90% 60%;
+    --watney-blue-secondary: 200 80% 70%;
+    --watney-blue-accent: 200 90% 80%;
+    --watney-blue-light: 200 90% 15%;
+    --watney-blue-light-secondary: 200 90% 20%;
+  }
+}
+
+@layer components {
+  .btn-watney-primary {
+    @apply bg-watney-blue-primary text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 hover:bg-watney-blue-secondary shadow-md;
+  }
+
+  .btn-watney-secondary {
+    @apply bg-watney-blue-secondary text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 hover:bg-watney-blue-primary shadow-md;
+  }
+
+  .btn-outline-watney {
+    @apply border-2 border-watney-blue-primary text-watney-blue-primary hover:bg-watney-blue-primary hover:text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .text-gradient-watney {
+    @apply bg-gradient-to-r from-watney-blue-primary to-watney-blue-secondary bg-clip-text text-transparent;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%; /* Ensure html and body take full viewport height */
+    width: 100%; /* Ensure html and body take full viewport width */
+  }
+ 
+ 
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--watney-blue-primary)),
+    hsl(var(--watney-blue-secondary))
+  );
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--watney-blue-accent)),
+    hsl(var(--watney-blue-secondary))
+  );
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Container */
+.container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expand {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes float-light {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-light {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+.animate-expand {
+  animation: expand 1s ease-out forwards;
+}
+
+.animate-float-light {
+  animation: float-light 3s ease-in-out infinite;
+}
+
+.animate-pulse-light {
+  animation: pulse-light 2s ease-in-out infinite;
+}
+
+/* Delay classes for staggered animations */
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+.delay-600 {
+  animation-delay: 600ms;
+}
+.delay-700 {
+  animation-delay: 700ms;
+}
+.delay-800 {
+  animation-delay: 800ms;
+}
+.delay-1000 {
+  animation-delay: 1000ms;
+}
+.delay-1200 {
+  animation-delay: 1200ms;
+}
+.delay-1400 {
+  animation-delay: 1400ms;
+}
+.delay-1500 {
+  animation-delay: 1500ms;
+}
+.delay-1600 {
+  animation-delay: 1600ms;
+}
+
+/* Custom gradient background classes */
+.bg-soft-sky {
+  background: linear-gradient(
+    to bottom right,
+    hsl(0 0% 100%),
+    hsl(200 100% 94%)
+  );
+}
+.bg-glacier-mist {
+  background: linear-gradient(
+    to top right,
+    hsl(0 0% 100%),
+    hsl(210 100% 90%),
+    hsl(208 100% 80%)
+  );
+}
+.bg-modern-corporate {
+  background: linear-gradient(
+    to bottom,
+    hsl(0 0% 100%),
+    hsl(208 100% 96%),
+    hsl(210 100% 85%)
+  );
+}
+.bg-ocean-breeze {
+  background: linear-gradient(
+    to top right,
+    hsl(0 0% 100%),
+    hsl(200 100% 85%),
+    hsl(200 100% 70%)
+  );
+}
+.bg-frosted-blue-glass {
+  background: linear-gradient(
+    to bottom left,
+    hsl(0 0% 100%),
+    hsl(200 100% 97%),
+    hsl(200 100% 90%)
+  );
+}
+
+.bg-watney{
+  background-color: hsl(var(--watney));
+}
+
+/* Custom button styles */
+.btn-watney-gradient {
+  background: linear-gradient(
+    to right,
+    hsl(var(--watney-blue-primary)),
+    hsl(var(--watney-blue-secondary))
+  );
+  @apply text-white font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 relative overflow-hidden;
+}
+.btn-watney-gradient:hover::before {
+  content: "";
+  @apply absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.btn-outline:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 10px 0;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.text-center {
+  text-align: center;
+}
